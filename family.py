@@ -94,6 +94,9 @@ def items(jobs, prefix="", limit=None):
 
 
 LIMIT = int(os.environ["SEED_LIMIT"]) if os.environ.get("SEED_LIMIT") else None   # first pool run: SEED_LIMIT=5
+# The past project (about 17,200 items) is seeded only when asked: SEED_PAST=1 (setup workflow input) or a SEED_LIMIT.
+# The daily scheduled setup run seeds the current-year snapshot only.
+SEED_PAST = os.environ.get("SEED_PAST") == "1" or LIMIT is not None
 TODAY = datetime.date.today().isoformat()
 
 PROJECTS = [
@@ -108,5 +111,8 @@ PROJECTS = [
         "unit_label": "report", "record_label": "report table", "items": items(current_jobs(), prefix=TODAY + "|", limit=LIMIT),
     },
 ]
+
+if not SEED_PAST:                       # leave the past project as it is on the hub (do not reset its expected counts)
+    PROJECTS = [p for p in PROJECTS if p["name"] != f"{FAMILY}-past"]
 
 PROBES = [{"name": f"{FAMILY}:maharain", "url": BASE, "expect": "Maharain"}]
