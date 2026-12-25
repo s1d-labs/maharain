@@ -1,13 +1,8 @@
 {
   "family": "maharain",
-  "about": "maharain.maharashtra.gov.in",
-  "setup": [
-    "pip install -r requirements.txt"
-  ],
+  "about": "Maharain (Maharashtra Revenue and Forest Dept rain portal, maharain.maharashtra.gov.in): daily and seasonal rainfall by circle, tehsil, district and division, 1997 to now.",
+  "setup": ["pip install -r requirements.txt"],
   "tasks": {
-    "crawl": [
-      "python",
-      "crawl.py"
-    ]
+    "crawl": ["python", "crawl.py"]
   }
 }
