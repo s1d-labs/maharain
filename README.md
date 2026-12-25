@@ -5,7 +5,7 @@ Maharashtra only. It holds daily and seasonal rainfall by circle, tehsil, distri
 
 ## Projects (one task: `crawl`)
 - `maharain-past`: finished years 1997 to last year. About 17,200 report calls (circle daily rain, tehsil, district and division daily rain, dry spells, heavy rain, season totals).
-- `maharain-current`: the running year. The site serves only the running year here, so the setup workflow (daily) seeds one dated snapshot of every report (about 280 calls).
+- `maharain-current`: the running year. The site serves only the running year here, so the setup workflow (daily) seeds one dated snapshot of every report (787 calls).
 
 One queue item = one report call. Per item the task stores the raw HTML table in the bucket (`raw/...html.gz`) and one record with the parsed table
 (title, header rows, body rows as text; merged cells stay empty, the raw HTML has the exact answer).
