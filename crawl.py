@@ -216,7 +216,13 @@ def main():
                 hub.complete([item["key"]], "failed", error="no usable answer")
                 continue
             rid, data, files = res
-            hub.upload_many(files)
+            try:
+                hub.upload_many(files)
+            except RuntimeError as e:      # bucket throttling (HTTP 503): fail this item only, the hub retries it
+                hub.failure("upload", item["key"], str(e)[:150])
+                hub.complete([item["key"]], "failed", error="upload failed")
+                time.sleep(5)
+                continue
             hub.record(rid, data)
             hub.complete([item["key"]], "done", fetched=1)
             time.sleep(max(1.0, hub.settings.get("delay_ms", 0) / 1000))
